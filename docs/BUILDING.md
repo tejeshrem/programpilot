@@ -27,10 +27,10 @@ This file is the standing guide. The product contract is the [README](../README.
 
 | | |
 | --- | --- |
-| Chapter | 0 — product foundation |
-| Issue | https://github.com/tejeshrem/programpilot/issues/1 |
-| Branch | `docs/project-foundation` |
-| Your move | Review the pull request. The README should match the product you intend to build. |
+| Chapter | 1 — walking skeleton |
+| Issue | https://github.com/tejeshrem/programpilot/issues/3 |
+| Branch | `feat/walking-skeleton` |
+| Your move | Boot the stack, confirm the shell shows API health `ok`, and review the pull request. |
 
 ## Chapter 0 decisions
 
@@ -46,16 +46,16 @@ These are the decisions this chapter records. Change any of them in review and t
 | Stack | FastAPI, React and TypeScript, PostgreSQL, pgvector, pytest, Docker Compose, GitHub Actions |
 | License | MIT, already on `main` |
 
-## What Chapter 1 will ask of you
+## What this chapter includes
 
-Chapter 1 starts only after Chapter 0 is merged. Its outcome is a walking skeleton:
-
-- A FastAPI process with a health endpoint.
-- A React and TypeScript shell that can call that endpoint.
-- PostgreSQL available beside them in Docker Compose.
+- A FastAPI process with `GET /health`.
+- A React and TypeScript shell that calls that endpoint and shows the status.
+- PostgreSQL started by Docker Compose. The API does not connect to it yet.
 - pytest covering the health endpoint.
-- A GitHub Actions workflow that runs pytest.
+- A GitHub Actions workflow that runs pytest and typechecks the shell.
 
-Still out of Chapter 1: program schema, GitHub, Jira, reports, and pgvector. Those are Chapters 2 through 7.
+## What Chapter 2 will ask of you
 
-When you are ready for that chapter, open it the same way: an issue, a branch, a pull request, and your review.
+Chapter 2 starts after this pull request is merged. Its outcome is the program model: a PostgreSQL schema and an API for one program, its milestones, dependencies, and risks.
+
+Still later: GitHub, Jira, signals, the program view, stakeholder reports, and pgvector.
