@@ -2,7 +2,7 @@
 
 ProgramPilot is an open-source AI agent for technical program management. It helps a technical program manager see whether an engineering program is on track, where it is exposed, and what stakeholders need to hear.
 
-**You are here: Chapter 0 — product foundation.** This repository records the product and the build path. Application code starts in a later chapter, after this documentation is reviewed.
+**You are here: Chapter 1 — walking skeleton.** The API exposes `GET /health`, the React shell displays that status, and PostgreSQL starts beside them. The database is not queried yet. Program data begins in Chapter 2.
 
 The build is guided. Each chapter has one outcome, lands on its own branch, and waits for review in a pull request. [docs/BUILDING.md](docs/BUILDING.md) is the map. This README is the product contract for every chapter that follows.
 
@@ -129,15 +129,15 @@ The LLM never becomes the source of truth for dates, owners, or dependencies. Th
 
 | Concern | Choice | Status |
 | --- | --- | --- |
-| API | Python, FastAPI | Planned |
-| Web UI | React, TypeScript | Planned |
-| System of record | PostgreSQL | Planned |
+| API | Python, FastAPI | Health check only |
+| Web UI | React, TypeScript | Shell that displays API health |
+| System of record | PostgreSQL | Compose service running; unused by the API |
 | Retrieval | pgvector, RAG | Planned for after the MVP |
 | Model access | Provider-agnostic LLM interface | Planned; one provider in the MVP |
 | Engineering systems | GitHub and Jira integrations | Planned; read-only in the MVP |
-| Tests | pytest | Planned |
-| Local runtime | Docker Compose | Planned |
-| Continuous integration | GitHub Actions | Planned |
+| Tests | pytest | Covers `GET /health` |
+| Local runtime | Docker Compose | API, web shell, and PostgreSQL |
+| Continuous integration | GitHub Actions | Runs pytest and the frontend typecheck |
 | License | MIT | In the repository |
 | Language baseline for ignores | Python `.gitignore` | In the repository |
 
@@ -147,8 +147,8 @@ Chapters are the unit of work. Each one ends in a pull request. Details and the 
 
 | Chapter | Outcome | Status |
 | --- | --- | --- |
-| 0. Product foundation | Vision, scope, architecture, and build path recorded in the repo | In review |
-| 1. Walking skeleton | FastAPI app, React shell, PostgreSQL, Docker Compose, pytest, and GitHub Actions — health check only | Planned |
+| 0. Product foundation | Vision, scope, architecture, and build path recorded in the repo | Merged |
+| 1. Walking skeleton | FastAPI app, React shell, PostgreSQL, Docker Compose, pytest, and GitHub Actions — health check only | In review |
 | 2. Program model | Schema and API for a program, milestones, dependencies, and risks | Planned |
 | 3. Integrations | Read-only GitHub and Jira ingestion into the program model | Planned |
 | 4. Signals | Deterministic risk and slippage flags on top of stored records | Planned |
@@ -163,10 +163,40 @@ Chapters are the unit of work. Each one ends in a pull request. Details and the 
 | Public GitHub repository | Present |
 | MIT License | Present |
 | Python `.gitignore` | Present |
-| Product and build documentation | In this branch, awaiting review |
-| API, UI, database, connectors, tests, Docker, CI workflows | Planned in the chapters above |
+| Product and build documentation | Present |
+| `GET /health`, pytest, and the React shell | In this branch, awaiting review |
+| Docker Compose for the API, the shell, and PostgreSQL | In this branch, awaiting review |
+| GitHub Actions workflow for pytest and the shell typecheck | In this branch, awaiting review |
+| Program model, connectors, signals, reports, retrieval | Planned in the chapters above |
 
-No credentials, API tokens, or provider keys belong in the repository. Local secrets stay in untracked environment files when later chapters introduce them.
+The Compose database user and password are `programpilot`. That pair is a local development default committed so `docker compose up` works without a secret file. It is not a credential for any hosted environment.
+
+No provider tokens or API keys belong in the repository. Local secrets stay in untracked environment files when later chapters introduce them.
+
+## Run the walking skeleton
+
+From this branch:
+
+```bash
+docker compose up --build
+```
+
+| Surface | URL |
+| --- | --- |
+| Web shell | http://localhost:5173 |
+| API health | http://localhost:8000/health |
+| PostgreSQL | `localhost:5432`, database `programpilot` |
+
+The shell reads `/health` through the Vite dev server, which proxies to the API. The API does not open a database connection.
+
+Backend tests, without Docker:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+cd backend && pytest
+```
 
 ## License
 

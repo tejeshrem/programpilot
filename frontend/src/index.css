@@ -1,0 +1,60 @@
+:root {
+  color: #1c1917;
+  background: #f6f3ee;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem;
+}
+
+.chapter {
+  margin: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  color: #78716c;
+}
+
+h1 {
+  margin: 0.4rem 0 0;
+  font-size: 2.75rem;
+  font-weight: 600;
+}
+
+.lede {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: "SFMono-Regular", ui-monospace, monospace;
+  font-size: 0.95em;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.4rem;
+  background: #fff;
+  border: 1px solid #e7e5e4;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.status-ok {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.status-error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
